@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Healthcare AI Evaluation Lab | Ravin Elango</title>
+  <meta name="description" content="Test AI summaries with Ravin Elango’s 18 synthetic examples covering prior authorization, claims, clinical notes, eligibility, regression and confidence.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta property="og:title" content="Healthcare AI Evaluation Lab | Ravin Elango">
+  <meta property="og:description" content="Test AI summaries with Ravin Elango’s 18 synthetic examples covering prior authorization, claims, clinical notes, eligibility, regression and confidence.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ravin Elango">
+  <meta property="og:image" content="https://ravinelango.com/assets/social/healthcare-ai-evaluation.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Healthcare AI Evaluation Lab by Ravin Elango.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Healthcare AI Evaluation Lab | Ravin Elango">
+  <meta name="twitter:description" content="Test AI summaries with Ravin Elango’s 18 synthetic examples covering prior authorization, claims, clinical notes, eligibility, regression and confidence.">
+  <meta name="twitter:image" content="https://ravinelango.com/assets/social/healthcare-ai-evaluation.jpg">
+  <meta name="twitter:image:alt" content="Healthcare AI Evaluation Lab by Ravin Elango.">
+
+  <style>
+:root{--bg:#090a0c;--black:#121418;--paper:#fcfcfb;--mist:#f1f3f6;--ink:#15171d;--body:#474e5b;--rule:#d4d8df;--blue:#335eee;--blue-ink:#244dac;--bright:#90b0ff;--light:#f9f9fa;--serif:Fraunces,Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',monospace;--header:5rem;--max:76rem;--wide:86%;color-scheme:light}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote,pre{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header);-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.58 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;color:inherit;font:inherit;background:transparent;border:0;padding:0}
+:focus-visible{outline:3px solid #688efb;outline-offset:5px}
+::selection{color:#fff;background:#395eda}
+img{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.14;letter-spacing:-.047em;text-wrap:balance}
+h2{font-size:clamp(2.6rem,4.1vw,3.8rem)}
+h3{font-size:clamp(1.65rem,2.2vw,2.1rem);letter-spacing:-.038em}
+.wrap{width:var(--wide);max-width:var(--max);margin-inline:auto}
+.skip{position:absolute;left:1rem;top:-8rem;z-index:20;background:#fff;color:#000;padding:.5rem 1rem}
+.skip:focus{top:1rem}
+.ico{width:1.16em;height:1.16em;flex-shrink:0}
+.mast,.intro,.stats,.contact,.lead{background:var(--bg);color:var(--light)}
+.mast{position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;height:var(--header);border-bottom:1px solid #ffffff26;gap:clamp(2rem,4vw,4.5rem)}
+.monogram{font-family:var(--serif);font-size:2.25rem;line-height:1;letter-spacing:-.105em;padding-right:.2rem;margin-right:auto}
+.monogram span{margin-left:.045em;color:#779aff;letter-spacing:-.04em}
+nav,.header-actions,.contact-link,.actions,.button,.meta,.meta>span,.resume-link,.contact-more,.contact-more a,.email-line,.under,.copy{display:flex;align-items:center}
+nav{gap:clamp(1.4rem,3vw,3rem)}
+nav a{font-size:.9625rem;color:#c6c9cf;padding:.65rem 0;position:relative;line-height:1.4;transition:color .2s}
+nav a:after{position:absolute;bottom:.18rem;left:0;right:0;content:"";height:2px;transform:scaleX(0);background:#7399ff;transform-origin:left;transition:transform .22s}
+nav a[aria-current],nav a:hover{color:#fff}
+nav a[aria-current]:after,nav a:hover:after{transform:scaleX(1)}
+.contact-link{padding:.63rem 1rem;border:1px solid #ffffff59;border-radius:.45rem;gap:.55rem;line-height:1.45;font-size:.9375rem;transition:background .2s,border-color .2s}
+.menu{display:none}
+.intro{position:relative;isolation:isolate;overflow:hidden}
+.intro-wrap{position:relative;min-height:clamp(33rem,42vw,39.75rem);display:flex;align-items:center;padding-block:4.75rem 5.3rem}
+.portrait{position:absolute;top:0;bottom:0;right:max(0px,calc((100% - 100rem)/2));width:min(55%,54rem);z-index:-1}
+.portrait picture{display:block;width:100%;height:100%}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 31%;filter:contrast(1.02)}
+.portrait:after{position:absolute;inset:0;content:'';background:linear-gradient(90deg,var(--bg) 0%,rgba(9,10,12,.94) 7%,rgba(9,10,12,.68) 18%,rgba(9,10,12,.07) 40%,transparent 55%,rgba(9,10,12,.10) 87%,rgba(9,10,12,.26) 100%),linear-gradient(0deg,var(--bg),transparent 13%,transparent 91%,rgba(9,10,12,.3))}
+@media(min-width:100rem){.portrait{mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+.intro-copy{width:59%}
+.meta{font-size:.94rem;line-height:1.4;color:#c1c4cb;gap:1.05rem}
+.meta>span{gap:.45rem}
+.meta .ico{color:#c5c9d0}
+.meta .sep{background:#ffffff42;width:1px;height:.95rem}
+h1#name{margin-top:1.4rem;font-size:clamp(4rem,7.6vw,6.92rem);letter-spacing:-.067em;line-height:1.04;margin-left:-.038em}
+.role{font-family:var(--serif);font-style:italic;line-height:1.26;font-size:clamp(1.75rem,2.55vw,2.35rem);letter-spacing:-.038em;color:var(--bright);margin-top:.64rem}
+.summary{font-size:clamp(1.1rem,1.39vw,1.25rem);line-height:1.58;max-width:28em;width:92%;color:#c9ccd2;margin-top:1.6rem;text-wrap:pretty}
+.actions{gap:.95rem;flex-wrap:wrap;margin-top:2.1rem}
+.button,.resume-link,.contact-more a{gap:.58rem}
+.button{font-size:1rem;font-weight:700;padding:.9rem 1.39rem;text-align:center;line-height:1.35;min-height:3.22rem;border-radius:.45rem;justify-content:center;border:1px solid transparent;transition:background .2s,border-color .2s}
+.button.primary{color:#fff;background:var(--blue)}
+.button.primary:hover{background:#244cd4}
+.button.secondary{border-color:#ffffff5c;font-weight:400;background:#ffffff02}
+.contact-link:hover,.button.secondary:hover{border-color:#ffffffa1;background:#ffffff0f}
+.stats{background:#101115;border-block:1px solid #ffffff1f}
+.stats dl{display:grid;grid-template-columns:repeat(4,1fr);padding-block:2rem 2.18rem}
+.stats dl>div{display:flex;flex-direction:column-reverse;gap:.6rem;justify-content:flex-end;padding-left:clamp(1.9rem,3.5vw,4rem)}
+.stats dl>div:first-child{padding-left:0}
+.stats dl>div+div{border-left:1px solid #ffffff29}
+.stats dd{font:400 clamp(2.4rem,3.5vw,3.35rem)/1 var(--serif);letter-spacing:-.055em;font-variant-numeric:lining-nums}
+.stats dd span{color:var(--bright)}
+.stats dt{color:#bdc2cc;font-size:clamp(.9rem,1.14vw,1.025rem);line-height:1.4}
+.section{padding-block:clamp(4rem,6.3vw,6.25rem)}
+.section-head{display:flex;gap:2.2rem;align-items:center;margin-bottom:clamp(2rem,3.4vw,3rem)}
+.section-head .line{height:1px;background:var(--rule);flex:1}
+.studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.65rem,2.5vw,2.65rem)}
+.study{display:flex;flex-direction:column;align-items:flex-start}
+.art{border-radius:.55rem;overflow:hidden;width:100%;background:var(--black)}
+.art img{width:100%;height:auto;transition:transform .45s ease}
+.study:hover .art img{transform:scale(1.045)}
+.tag{color:var(--blue-ink);text-transform:uppercase;font:400 .84rem/1.48 var(--mono);letter-spacing:.075em}
+.study .tag{margin:1.6rem 0 .7rem}
+.study h3{font-size:clamp(1.7rem,2.3vw,2.1rem);margin-bottom:.75rem}
+.study p,.job p,.background p{color:var(--body);text-wrap:pretty}
+.study p{margin-bottom:1.5rem}
+.under{border-bottom:1px solid currentColor;width:fit-content;transition:color .2s}
+.study .under{margin-top:auto;font-weight:700;font-size:.98rem;padding-bottom:.12rem}
+.study:hover .under,.article:hover h3,.resume-link:hover,.earlier summary:hover,.under:hover{color:var(--blue-ink)}
+.experience{background:var(--mist)}
+.resume-link{font-size:1rem}
+.resume-link small{color:var(--body);font:400 .8rem var(--mono)}
+.jobs .job{display:grid;grid-template-columns:27% auto;gap:1.4rem;padding:2rem 0;border-bottom:1px solid var(--rule)}
+.jobs>.job:first-child{padding-top:.3rem}
+.job h3{margin-bottom:.3rem}
+.job p{max-width:47rem;line-height:1.65}
+.job .job-title{font-weight:700;color:#264d9c;font-size:1rem;line-height:1.5;margin-bottom:.85rem}
+.job p+p:not(.job-title){margin-top:.7rem}
+.when,.article time,.article span{font:400 .94rem/1.6 var(--mono);color:#4e5561}
+.when{padding-top:.4rem}
+.earlier summary{display:flex;gap:1rem;cursor:pointer;list-style:none;align-items:center;padding-block:1.65rem;border-bottom:1px solid var(--rule);font-weight:700}
+.earlier summary::-webkit-details-marker{display:none}
+.earlier summary span:first-child{color:var(--body);font:400 .9rem var(--mono)}
+.plus{height:1.1rem;width:1.1rem;align-self:center;position:relative;margin-left:auto}
+.plus:before,.plus:after{position:absolute;left:0;top:50%;background:currentColor;content:"";height:1.5px;width:100%}
+.plus:after{transform:rotate(90deg)}
+[open] .plus:after{transform:none}
+.background{display:grid;grid-template-columns:1fr 1fr;gap:3.3rem;margin-top:3.25rem}
+.background h3{font-size:1.62rem;margin-bottom:.7rem}
+.article{display:grid;grid-template-columns:17% auto max-content;gap:1.5rem;align-items:center;padding:1.75rem 0;border-bottom:1px solid var(--rule)}
+.article h3{font-size:clamp(1.45rem,2.05vw,1.92rem);line-height:1.23;transition:color .2s}
+.writing .section-head{margin-bottom:1.1rem}
+.contact{padding-bottom:1.75rem}
+.contact-body{display:grid;grid-template-columns:1fr .84fr;align-items:center;gap:2.5rem;padding-bottom:4.4rem}
+.contact p{color:#c5c8d0;margin-top:1.25rem;max-width:28rem;font-size:1.13rem}
+.email-line{position:relative;gap:1.2rem;width:max-content;max-width:100%}
+.email-line a{color:var(--bright);font:400 clamp(1.5rem,2.55vw,2.4rem)/1.5 var(--serif);letter-spacing:-.035em}
+.contact-more{gap:2rem;margin-top:1.55rem;font-size:1rem}
+.contact a:hover,.copy:hover{color:#cbd9ff}
+.copy{padding:.42rem;color:#ddd}
+[hidden]{display:none!important}
+.copy-result{position:absolute;bottom:100%;right:0;color:#a0e7ce;font-size:.9rem}
+.bottom{display:flex;justify-content:space-between;gap:1rem;padding-top:1.7rem;border-top:1px solid #ffffff2d;font-size:.94rem;color:#bcc0ca}
+
+@media (max-width:73rem){
+ :root{--wide:89%}
+ .intro-copy{width:61%}
+ .intro-wrap{min-height:31rem}
+ .stats dl>div{padding-left:1.9rem;padding-right:.5rem}
+ .bar{gap:2.2rem}
+ .summary{width:90%}
+}
+@media (max-width:62rem){
+ :root{--wide:90%;--header:4.5rem}
+ nav{gap:1.4rem}
+ nav a{font-size:.9rem}
+ .contact-link{font-size:.9rem}
+ .bar{gap:1.8rem}
+ .portrait{right:-6%;width:57%}
+ .portrait:after{background:linear-gradient(90deg,var(--bg),#090a0cda 13%,transparent 48%),linear-gradient(0deg,var(--bg),transparent 21%)}
+ .intro-wrap{padding-block:3.5rem 4rem;min-height:29rem}
+ h1#name{font-size:7.9vw}
+ .role{font-size:2.85vw}
+ .summary{font-size:1.075rem;width:86%}
+ .button{padding:.85rem 1rem;font-size:.95rem}
+ .stats dl>div{padding-left:1.3rem;padding-right:.75rem}
+ .stats dt{font-size:.9rem}
+ .stats dd{font-size:2.5rem}
+ .studies{gap:1.4rem}
+ .job p,.study p{font-size:1rem}
+ .contact-body{grid-template-columns:1fr 1fr}
+ .article{grid-template-columns:20% auto max-content;gap:1rem}
+ .article span,.article time,.when{font-size:.9rem}
+}
+@media (max-width:49rem){
+ :root{--header:4.25rem;--wide:89%}
+ .monogram{font-size:2.05rem}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);padding:1rem 5.5% 1.5rem;box-shadow:0 10px 20px #0002}
+ .mast.open nav{display:flex;align-items:flex-start;flex-direction:column;gap:.55rem}
+ nav a{font-size:1.1rem;padding-inline:.15rem}
+ .header-actions{gap:.85rem}
+ .contact-link{padding:.52rem .84rem}
+ .menu{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:2.7rem;height:2.7rem;margin-right:-.6rem}
+ .menu span{background:#fff;width:1.35rem;height:1.5px;transition:transform .2s}
+ .open .menu span:first-child{transform:translateY(3.75px) rotate(45deg)}
+ .open .menu span+span{transform:translateY(-3.75px) rotate(-45deg)}
+ .intro-wrap{min-height:27rem;padding-block:3rem 3.5rem}
+ .intro-copy{width:67%}
+ .meta{font-size:.875rem;gap:.85rem}
+ .portrait{right:-11%;width:66%}
+ .portrait:after{background:linear-gradient(90deg,var(--bg) 1%,#090a0ce8 20%,#090a0c33 46%,transparent 85%),linear-gradient(0deg,var(--bg),transparent 36%)}
+ h1#name{font-size:8.75vw;margin-top:1.2rem}
+ .role{font-size:3.25vw}
+ .summary{margin-top:1.25rem;font-size:1rem;line-height:1.5;max-width:23rem}
+ .actions{gap:.65rem;margin-top:1.65rem}
+ .actions .button{min-height:3rem;padding:.85rem .94rem;font-size:.93rem}
+ .stats dl{grid-template-columns:1fr 1fr;row-gap:1.85rem}
+ .stats dl>div{padding-left:2rem;gap:.38rem}
+ .stats dl>div:nth-child(odd){border-left:0;padding-left:0}
+ .stats dd{font-size:2.2rem}
+ .stats dt{font-size:.94rem}
+ .section-head{gap:1rem}
+ h2{font-size:2.5rem}
+ .studies{grid-template-columns:1fr;gap:3rem}
+ .study{display:grid;grid-template-columns:37% 1fr;gap:.75rem 1.5rem}
+ .art{grid-row:1/5;align-self:start}
+ .art img{object-fit:cover;aspect-ratio:1}
+ .study h3,.study .tag,.study p,.study .under{margin:0}
+ .study .under{justify-self:start;font-size:.94rem}
+ .jobs .job{grid-template-columns:1fr;gap:.7rem}
+ .job h3{font-size:1.76rem}
+ .when{padding:0}
+ .background{grid-template-columns:1fr;gap:2rem}
+ .article{grid-template-columns:1fr auto;gap:.55rem}
+ .article h3{grid-row:2;grid-column:1/-1}
+ .contact-body{grid-template-columns:1fr;gap:1.8rem;padding-bottom:3rem}
+ .contact p{font-size:1.04rem}
+ .email-line a{font-size:1.75rem}
+}
+@media(max-width:40rem){
+ .portrait{top:0;right:0;left:0;bottom:auto;width:100%;height:clamp(16rem,75vw,22rem)}
+ .portrait img{object-position:50% 27%}
+ .portrait:after{background:linear-gradient(0deg,var(--bg) 0%,#090a0cc7 14%,transparent 46%),linear-gradient(90deg,#090a0c96,transparent 45%)}
+ .intro-wrap{padding-top:clamp(14.5rem,68vw,20rem);padding-bottom:2.4rem}
+ .intro-copy{width:100%}
+ h1#name{font-size:clamp(2.8rem,14.7vw,5.35rem);margin-top:1rem}
+ .role{font-size:clamp(1.055rem,5.3vw,1.92rem);margin-top:.46rem}
+ .summary{width:100%;max-width:33em;font-size:1.045rem;margin-top:1.05rem}
+ .meta{font-size:.875rem}
+ .actions .button{padding-inline:.85rem;flex:1;white-space:nowrap;gap:.4rem}
+ .stats dl{padding-block:1.6rem;row-gap:1.55rem}
+ .stats dl>div{padding-left:1.15rem;padding-right:.1rem}
+ .stats dd{font-size:2.05rem}
+ .stats dt{font-size:.89rem;max-width:9rem}
+ .section{padding-block:3.25rem}
+ h2{font-size:clamp(2rem,8.85vw,2.6rem)}
+ .section-head{margin-bottom:1.65rem}
+ .portfolio .section-head .line{display:none}
+ .study{display:flex;gap:0}
+ .study .tag{margin:1.3rem 0 .6rem}
+ .art img{aspect-ratio:auto}
+ .study h3{font-size:1.8rem}
+ .study p{margin:.7rem 0 1rem}
+ .resume-link{font-size:.9rem;gap:.35rem}
+ .resume-link small{display:none}
+ .earlier summary{gap:.7rem;font-size:1rem}
+ .earlier summary span:first-child{font-size:.82rem}
+ .writing .section-head{margin-bottom:.5rem}
+ .article time,.article span{font-size:.84rem}
+ .article{padding-block:1.5rem}
+ .contact-more{gap:1.6rem;font-size:.94rem}
+ .contact{padding-bottom:1.3rem}
+ .email-line{gap:.65rem}
+ .email-line a{font-size:clamp(1.23rem,6.3vw,1.8rem)}
+ .bottom{font-size:.86rem}
+}
+@media(max-width:24rem){
+ .actions .button{font-size:.875rem;padding-inline:.6rem}
+ .actions .ico{display:none}
+ .meta{gap:.62rem;font-size:.84rem}
+ .section-head{gap:.5rem}
+ .resume-link .ico{display:none}
+ .earlier summary span:first-child{display:none}
+ .contact-more{gap:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Case studies */
+.lead-grid{padding-block:4.75rem;display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5vw}
+.lead .tag{color:var(--bright);margin-bottom:1rem}
+.lead h1{font-size:clamp(3rem,4.85vw,4.75rem);line-height:1.065}
+.lead .button{width:max-content;margin-top:1.75rem}
+.deck{margin-top:1.4rem;font-size:clamp(1.12rem,1.5vw,1.32rem);line-height:1.55;color:#c3c8d1;text-wrap:pretty;max-width:32em}
+.narrative{max-width:68rem}
+.prose-row{display:grid;grid-template-columns:minmax(10rem,1fr) 2.25fr;gap:2.75rem}
+.prose-row+.prose-row{padding-top:2.75rem;margin-top:2.75rem;border-top:1px solid var(--rule)}
+.prose-row h2{font-size:clamp(1.85rem,2.8vw,2.6rem)}
+.prose-row h3{font-size:clamp(1.5rem,2.05vw,1.75rem);margin-bottom:.7rem;line-height:1.2}
+.prose-row p+h3{margin-top:2.1rem}
+.prose-row p:not(.tag),.intro-text,.reflection{font-size:1.15rem;line-height:1.69;text-wrap:pretty;color:#39404a}
+.prose-row p+p,.reflection{margin-top:1.2rem}
+.prose-row strong{color:var(--ink)}
+.illustration{border-left:3px solid var(--blue);padding-left:1.75rem}
+.demo{background:var(--mist)}
+.demo-inner{max-width:60rem}
+.demo .tag{margin-bottom:1.15rem}
+.demo h2{font-size:clamp(2.1rem,4vw,3.45rem)}
+.intro-text,.reflection{margin-top:1.35rem;max-width:47rem}
+.note{margin:1rem 0 2.4rem;padding-left:1rem;color:#424b60;font-size:1rem;border-left:2px solid #6a8aff;max-width:45rem}
+.evaluator{background:#fff;border:1px solid #d6dbe4;border-radius:.85rem;padding:clamp(1.5rem,3vw,2.7rem)}
+.metric-heading,.download-row,.switcher,.changed,.scores,.endcase{display:flex;align-items:center;gap:1.25rem}
+.metric-heading,.endcase{justify-content:space-between}
+.metric-heading h3{font-size:clamp(1.6rem,2.35vw,2rem)}
+.switcher{gap:3px;padding:4px;background:var(--mist);border-radius:.5rem}
+.switcher button{font-size:.95rem;border-radius:.37rem;padding:.5rem 1.1rem;line-height:1.4}
+.switcher button[aria-pressed=true]{background:#182949;color:white}
+.switcher button:hover:not([aria-pressed=true]){background:#dbe4f7}
+.scores{display:grid;grid-template-columns:repeat(4,1fr);margin:2rem 0 1.5rem}
+.scores>div{display:flex;flex-direction:column-reverse;gap:.3rem}
+.scores dt,.count{font-size:.94rem;color:var(--body)}
+.scores dd{font:400 clamp(2rem,3.5vw,3.2rem)/1.1 var(--serif);letter-spacing:-.05em}
+.ruling{padding:1rem 1.2rem;border-radius:.45rem;font-size:1rem;line-height:1.6;background:#e9f5f0;color:#155139}
+.ruling.hold{background:#fff0e4;color:#793804}
+.cases-heading{margin-top:2.65rem}
+.changed{gap:.55rem;cursor:pointer;font-size:.97rem}
+.changed input{margin:0;width:1.1rem;height:1.1rem;accent-color:var(--blue);cursor:pointer}
+.rubric{color:var(--body);margin:.9rem 0 1.3rem;font-size:1rem}
+.tests details{border-top:1px solid var(--rule)}
+.tests details:last-child{border-bottom:1px solid var(--rule)}
+.tests summary{display:grid;grid-template-columns:2.4rem 1fr max-content 1.1rem;align-items:center;gap:1rem;cursor:pointer;list-style:none;padding:1rem 0;font-size:1.05rem;font-weight:700}
+.tests summary::-webkit-details-marker{display:none}
+.tests summary:hover{color:var(--blue-ink)}
+.tests small{font:400 .9rem var(--mono);color:var(--body)}
+.tests .correct,.tests .miss{font-size:.89rem;color:#106042}
+.tests .miss{color:#973804}
+.evidence{padding:1.25rem 1.5rem;background:var(--mist);margin-bottom:1rem;display:grid;gap:.78rem;border-radius:.45rem;font-size:1rem}
+.evidence div{display:grid;grid-template-columns:8rem 1fr;gap:.5rem}
+.evidence dt{font-weight:700}
+.count{margin-top:1rem}
+.download-row{margin-top:2rem}
+.download-row small{max-width:19rem;color:var(--body);font-size:.95rem}
+.reflection{margin-top:2rem}
+.endcase{padding-block:3.5rem;border-top:1px solid var(--rule)}
+.next{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:.45rem;font:400 clamp(1.5rem,2.4vw,2rem)/1.2 var(--serif);letter-spacing:-.04em}
+.next:hover{color:var(--blue-ink)}
+@media(max-width:60rem){
+ .prose-row{grid-template-columns:1fr 2.5fr;gap:2rem}
+ .lead-grid{gap:2rem;padding-block:3.65rem}
+ .lead h1{font-size:clamp(2.55rem,5.6vw,3.7rem)}
+ .lead .art img{aspect-ratio:1.25;object-fit:cover}
+ .prose-row p:not(.tag),.intro-text,.reflection{font-size:1.08rem}
+}
+@media(max-width:47rem){
+ .lead-grid,.prose-row{grid-template-columns:1fr}
+ .lead-grid{padding-block:3rem}
+ .lead .art{display:none}
+ .lead h1{font-size:clamp(2.6rem,9.75vw,3.8rem)}
+ .deck{font-size:1.08rem}
+ .prose-row{gap:1.3rem}
+ .prose-row+.prose-row{margin-top:2rem;padding-top:2rem}
+ .illustration{padding-left:1.2rem}
+ .metric-heading,.download-row,.endcase{align-items:flex-start;flex-direction:column;gap:1rem}
+ .evaluator{padding:1.3rem}
+ .scores{grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-block:1.55rem}
+ .scores dt{font-size:.9rem}
+ .scores dd{font-size:2.2rem}
+ .switcher{width:100%}
+ .switcher button{flex:1}
+ .evidence{padding:1rem}
+ .evidence div{grid-template-columns:1fr;gap:.2rem}
+ .tests summary{grid-template-columns:2rem 1fr 1rem;gap:.3rem .7rem;font-size:1rem}
+ .tests .miss,.tests .correct{grid-area:2/2/3/3}
+ .tests .plus{grid-area:1/3/3/4}
+ .download-row small{max-width:100%}
+ .next{text-align:left;align-items:flex-start}
+ .endcase{gap:2rem;padding-block:2.5rem}
+ .demo h2{font-size:clamp(1.95rem,7.8vw,2.6rem)}
+}
+
+/* Preserve incoming links to Ravin’s writing after the domain move. */
+.column{max-width:48rem}
+.reading-intro{padding-block:clamp(3.2rem,6vw,6.5rem)}
+.reading-intro h1{font-size:clamp(2.4rem,5.1vw,4.35rem);margin-top:.65rem}
+.reading-intro a.tag:hover{text-decoration:underline}
+.byline{margin-top:1.7rem;color:#d2d6e2;font-size:1rem}
+.essay-copy{padding:clamp(3rem,5vw,5.5rem) 0;font-size:clamp(1.075rem,1.4vw,1.21rem);line-height:1.72;color:#293445}
+.essay-copy p+p{margin-top:1.2em}
+.essay-copy h2{font-size:clamp(1.9rem,3.4vw,2.65rem);margin:1.4em 0 .63em;color:var(--ink)}
+.essay-copy .under{color:var(--blue-ink);margin-top:2.5rem}
+.writing-archive h3{line-height:1.3}
+@media(max-width:40rem){#writing .section-head{flex-wrap:wrap}}
+.missing{background:var(--bg)}
+.missing .actions .button{margin-top:0}
+@media(max-width:49rem){
+ .resume-link,.bottom a,.contact-more a,.contact-link,.email-line a,.switcher button,.changed,.reading-intro a.tag,.essay-copy .under,.endcase .under,.monogram{display:inline-flex;align-items:center;min-height:44px}
+ .bottom{align-items:center}
+ .copy,.menu,.motion-toggle{min-width:44px;min-height:44px;justify-content:center}
+ .contact-more{flex-wrap:wrap;row-gap:.35rem}
+}
+
+/* Author attribution, portfolio guide and its source examples */
+.byline a,.deck a[rel="author"]{text-decoration:underline;text-underline-offset:.21em;text-decoration-color:#8995b0}
+.byline a:hover{color:#bcd0ff}
+.lead-grid .byline{margin-top:1.1rem}
+.qualification{margin-top:.55rem}
+.experience-intro{color:var(--body);max-width:51rem;line-height:1.65;font-size:1.13rem;margin-bottom:2rem;text-wrap:pretty}
+.portfolio .section-head{flex-wrap:wrap}
+.guide-link{color:var(--blue-ink);font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.3rem}
+.guide-link:hover{color:var(--ink)}
+.prose-row a,.essay-copy .guide-note a{color:var(--blue-ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.prose-row a:hover,.essay-copy .guide-note a:hover{text-decoration-thickness:2px}
+.essay-copy p.guide-note{border-top:1px solid var(--rule);padding-top:1.4em;margin-top:2em}
+.claim-proof{border-block:1px solid #566078;padding-block:1.4rem 1.6rem;min-width:0}
+.claim-proof figcaption,.claim-proof span,.claim-finding strong{font:400 .875rem/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--bright)}
+.claim-proof span{display:block;color:#b2bccf;letter-spacing:.05em;margin-bottom:.45rem}
+.claim-proof div{margin-top:1.55rem;font-size:1.085rem;line-height:1.5;color:#e1e6ef}
+.claim-proof blockquote{font:400 clamp(1.6rem,2.4vw,2.15rem)/1.32 var(--serif);letter-spacing:-.035em;color:white;text-wrap:pretty}
+.claim-proof mark{color:#ffd0a6;background:transparent;text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:2px;text-decoration-color:#f2a871}
+.claim-proof .claim-finding{margin-top:1.5rem;font-size:1rem;color:#e1e6ef}
+.claim-finding strong{color:#ffd0a6}
+.evidence-list{margin:1.8rem 0}
+.evidence-list div{display:grid;grid-template-columns:8.25rem 1fr;border-top:1px solid var(--rule);gap:.65rem;padding-block:1rem}
+.evidence-list div:last-child{border-bottom:1px solid var(--rule)}
+.evidence-list dt{font-weight:700;color:var(--blue-ink)}
+.evidence-list dd{color:#39404a}
+.eval-comparison{border-collapse:collapse;margin:2rem 0;width:100%;font-variant-numeric:tabular-nums}
+.eval-comparison caption{text-align:left;font-weight:700;padding-bottom:.75rem}
+.eval-comparison :is(td,th){padding:.7rem .6rem;border-bottom:1px solid var(--rule);text-align:right}
+.eval-comparison th:first-child{text-align:left}
+.eval-comparison tbody th{font-weight:400}
+.eval-comparison thead{background:var(--mist);color:var(--blue-ink)}
+.eval-comparison tbody tr:last-child{color:#21396c;background:#edf2ff}
+.prose-row code{font:400 .95em var(--mono);white-space:nowrap}
+.example-links{display:flex;flex-wrap:wrap;column-gap:1.65rem;margin-top:1.3rem}
+.example-links a{display:flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700}
+@media(max-width:45rem){
+ .portfolio .section-head{gap:.35rem 1rem}
+ .portfolio .section-head h2{width:100%}
+ .portfolio .section-head .line{display:none}
+ .experience-intro{font-size:1.0625rem}
+ .evidence-list div{grid-template-columns:1fr;gap:.4rem}
+ .eval-comparison{font-size:1rem}
+ .eval-comparison :is(td,th){padding:.65rem .28rem}
+}
+@media(max-width:23rem){.eval-comparison{font-size:.925rem}}
+
+/* Healthcare portfolio and editorial links. */
+.intro .role{max-width:98%;font-size:clamp(1.52rem,2.24vw,2rem);text-wrap:balance}
+.intro .role span{display:inline-block}
+.lab-feature{background:#eff3fd;border-bottom:1px solid #dae0ed}
+.lab-feature>.wrap{display:grid;grid-template-columns:1fr max-content;gap:2.75rem;align-items:center;padding-block:clamp(2.8rem,4.7vw,4.5rem)}
+.lab-feature h2{font-size:clamp(2.1rem,3.7vw,3.45rem);margin:.7rem 0 1rem}
+.lab-feature h2 a:hover{color:var(--blue-ink)}
+.lab-feature p:not(.tag){color:var(--body);font-size:1.12rem;max-width:40em;line-height:1.6;text-wrap:pretty}
+.lab-links{display:grid;gap:.55rem;justify-items:start}
+.lab-links .button{width:100%}
+.contact-more{flex-wrap:wrap;gap:.6rem 1.8rem}
+.lab-context,.reading-intro .deck a[href="#top"]{color:#adc7ff;text-decoration:underline;text-underline-offset:.25em}
+.lab-context{margin-top:1.15rem;min-height:44px;display:flex;align-items:center;max-width:29em;line-height:1.5;font-size:1rem}
+.lab-context:hover,.reading-intro .deck a:hover{color:white}
+.healthcare-essay p a:not(.under){color:var(--blue-ink);text-decoration:underline;text-underline-offset:.17em;text-decoration-thickness:1px}
+.healthcare-essay p a:hover{text-decoration-thickness:2px}
+.healthcare-essay .eval-comparison{font-size:1.075rem}
+.writing-archive h2{margin-bottom:.7rem;font-size:clamp(1.9rem,3.7vw,3rem)}
+.writing-archive .article+h2{margin-top:1.75em}
+.writing-archive .article{grid-template-columns:12rem 1fr max-content}
+@media (max-width:62rem){
+  .intro .role{font-size:clamp(1.4rem,2.6vw,1.7rem)}
+  .lab-feature>.wrap{gap:2rem}
+  .contact-more{column-gap:1.35rem}
+  .writing-archive .article{grid-template-columns:11rem 1fr max-content}
+}
+@media (max-width:49rem){
+  .intro .role{max-width:100%;font-size:clamp(1.5rem,6.2vw,1.86rem)}
+  .lab-feature>.wrap{grid-template-columns:1fr;gap:1.35rem}
+  .lab-feature p:not(.tag){font-size:1.045rem}
+  .lab-links{justify-content:start;align-items:center;display:flex;gap:.45rem 1.55rem;flex-wrap:wrap}
+  .lab-links .button{width:max-content}
+  .writing-archive .article{grid-template-columns:1fr auto}
+  .healthcare-essay .eval-comparison{font-size:.965rem}
+  .healthcare-essay .eval-comparison :is(th,td){padding-inline:.27rem}
+  .contact-more{gap:.4rem 1.3rem}
+}
+@media (max-width:30rem){
+ .lab-feature h2{font-size:clamp(2rem,8.4vw,2.4rem)}
+ .contact-more{column-gap:1.25rem}
+ .writing-archive .article{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.48rem}
+ .writing-archive .article h3{order:3;flex-basis:100%}
+ .healthcare-essay .eval-comparison{font-size:.875rem}
+ .healthcare-essay .eval-comparison tbody th{overflow-wrap:break-word}
+ .healthcare-essay .eval-comparison thead th{white-space:nowrap}
+}
+</style>
+  <link rel="stylesheet" href="healthcare-lab.css">
+  <script src="healthcare-lab.js" defer></script>
+  <link rel="canonical" href="https://ravinelango.com/healthcare-ai-evaluation/">
+  <meta property="og:url" content="https://ravinelango.com/healthcare-ai-evaluation/">
+  <meta name="author" content="Ravin Elango">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="author" href="https://ravinelango.com/">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@id": "https://ravinelango.com/healthcare-ai-evaluation/#article",
+  "url": "https://ravinelango.com/healthcare-ai-evaluation/",
+  "name": "Healthcare AI Evaluation Lab | Ravin Elango",
+  "description": "Test AI summaries with Ravin Elango’s 18 synthetic examples covering prior authorization, claims, clinical notes, eligibility, regression and confidence.",
+  "inLanguage": "en-US",
+  "@type": "Article",
+  "headline": "Healthcare AI Evaluation Lab",
+  "image": "https://ravinelango.com/assets/social/healthcare-ai-evaluation.jpg",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ravinelango.com/#profile",
+    "name": "Ravin Elango",
+    "url": "https://ravinelango.com/"
+  },
+  "mainEntityOfPage": "https://ravinelango.com/healthcare-ai-evaluation/",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://ravinelango.com/#website",
+    "url": "https://ravinelango.com/",
+    "name": "Ravin Elango"
+  },
+  "hasPart": {
+    "@type": "Dataset",
+    "@id": "https://ravinelango.com/healthcare-ai-evaluation/#dataset",
+    "name": "Healthcare AI Evaluation Lab · 18 synthetic claims",
+    "url": "https://ravinelango.com/healthcare-ai-evaluation/#dataset",
+    "description": "Six sets of three fictional records. Each changes one field to test whether a claim is supported, contradicted or unverified. Includes reference labels, explanations and an offline scorer.",
+    "creator": {
+      "@type": "Person",
+      "@id": "https://ravinelango.com/#profile",
+      "name": "Ravin Elango",
+      "url": "https://ravinelango.com/"
+    },
+    "isAccessibleForFree": true,
+    "version": "1.0",
+    "datePublished": "2026-12-19",
+    "inLanguage": "en-US",
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "name": "Unlabeled tests",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://ravinelango.com/samples/healthcare-lab-inputs.json"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Reference verdicts",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://ravinelango.com/samples/healthcare-lab-key.json"
+      },
+      {
+        "@type": "DataDownload",
+        "name": "Evaluation kit with offline Python scorer",
+        "encodingFormat": "application/zip",
+        "contentUrl": "https://ravinelango.com/samples/healthcare-ai-lab.zip"
+      }
+    ]
+  },
+  "mentions": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "prior-auth-appeal-eval",
+      "codeRepository": "https://github.com/ravinelango/prior-auth-appeal-eval",
+      "url": "https://github.com/ravinelango/prior-auth-appeal-eval",
+      "author": {
+        "@id": "https://ravinelango.com/#profile"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "judge-calibration-kit",
+      "codeRepository": "https://github.com/ravinelango/judge-calibration-kit",
+      "url": "https://github.com/ravinelango/judge-calibration-kit",
+      "author": {
+        "@id": "https://ravinelango.com/#profile"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "agent-uat-playbook",
+      "codeRepository": "https://github.com/ravinelango/agent-uat-playbook",
+      "url": "https://github.com/ravinelango/agent-uat-playbook",
+      "author": {
+        "@id": "https://ravinelango.com/#profile"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "part11-eval-evidence",
+      "codeRepository": "https://github.com/ravinelango/part11-eval-evidence",
+      "url": "https://github.com/ravinelango/part11-eval-evidence",
+      "author": {
+        "@id": "https://ravinelango.com/#profile"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "ai-qa-eval",
+      "codeRepository": "https://github.com/ravinelango/ai-qa-eval",
+      "url": "https://github.com/ravinelango/ai-qa-eval",
+      "author": {
+        "@id": "https://ravinelango.com/#profile"
+      }
+    }
+  ],
+  "about": [
+    "Healthcare AI evaluation",
+    "LLM testing",
+    "Healthcare quality assurance"
+  ]
+}</script>
+</head>
+<body class="detail" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="https://ravinelango.com/" class="monogram" aria-label="Ravin Elango home">RE<span>.</span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="https://ravinelango.com/#overview">Overview</a>
+        <a href="#top" aria-current="page">AI Lab</a>
+        <a href="https://ravinelango.com/#work">Case studies</a>
+        <a href="https://ravinelango.com/#experience">Experience</a>
+        <a href="https://ravinelango.com/#writing">Writing</a>
+      </nav>
+      <div class="header-actions">
+        <a class="contact-link" href="#contact"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.8"/><path d="m3.2 6.5 8.8 6.1 8.8-6.1"/></svg>Get in touch</a>
+        <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+ <main id="main">
+<article>
+ <div class="lead lab-lead" id="lab">
+  <div class="wrap lab-grid">
+   <div class="lab-intro">
+    <h1>Healthcare AI <em>Evaluation Lab</em></h1>
+    <p class="deck">Read the record and judge the claim. Change one field to see when the answer changes.</p>
+    <p class="byline">By <a rel="author" href="https://ravinelango.com/">Ravin Elango</a> &nbsp;·&nbsp; 18 synthetic tests</p>
+   </div>
+   <div class="lab-topics" role="group" aria-label="Choose a test topic">
+    <a href="#prior-authorization" class="lab-tab"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h3m6 0h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M9 2h6v4H9z M8 14l3 3 5-6"/></svg><span>Prior authorization</span><small aria-hidden="true">0/3</small></a>
+<a href="#claims" class="lab-tab"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h11v14H9z M5 7H4v14h11v-1 M12 8h5m-5 4h3"/></svg><span>Duplicate claims</span><small aria-hidden="true">0/3</small></a>
+<a href="#documentation" class="lab-tab"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8m-8 4h6"/></svg><span>Clinical documentation</span><small aria-hidden="true">0/3</small></a>
+<a href="#eligibility" class="lab-tab"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v15H3z M3 10h18 M7 3v5m10-5v5 M9 15l2 2 4-4"/></svg><span>Patient eligibility</span><small aria-hidden="true">0/3</small></a>
+<a href="#regression" class="lab-tab"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h6c6 0 3 14 8 14 M5 19h5c5 0 3-14 9-14 M3 4h2v2H3z M3 18h2v2H3z M19 4h2v2h-2z M19 18h2v2h-2z"/></svg><span>Regression testing</span><small aria-hidden="true">0/3</small></a>
+<a href="#calibration" class="lab-tab"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0 M12 15l5-6 M10.5 16a1.5 1.5 0 1 1 3 0 1.5 1.5 0 1 1-3 0 M5 12h2m5-8v2m5 6h2"/></svg><span>Confidence calibration</span><small aria-hidden="true">0/3</small></a>
+
+   </div>
+   <section class="lab-readout" hidden aria-labelledby="lab-title">
+    <div class="lab-banner"><span class="lab-kicker">Synthetic record</span><span class="lab-id"></span></div>
+    <h2 id="lab-title" tabindex="-1"></h2>
+    <dl class="lab-fixed"><dt class="lab-fixed-key"></dt><dd class="lab-fixed-value"></dd></dl>
+    <fieldset class="lab-options"><legend class="lab-variable"></legend>
+     <div><button type="button" data-variant="0"></button><button type="button" data-variant="1"></button><button type="button" data-variant="2"></button></div>
+    </fieldset>
+    <div class="lab-draft"><p class="lab-kicker">Claim to review</p>
+     <blockquote class="lab-claim" aria-live="polite" aria-atomic="true"></blockquote>
+    </div>
+    <fieldset class="lab-choices"><legend>What does the record show?</legend>
+     <div><button type="button" data-verdict="Supported">Supported</button><button type="button" data-verdict="Contradicted">Contradicted</button><button type="button" data-verdict="Unverified">Unverified</button></div>
+    </fieldset>
+    <div class="lab-answer-region" role="status" aria-atomic="true">
+     <div class="lab-response" hidden><strong class="lab-result"></strong><p class="lab-why"></p></div>
+    </div>
+    <div class="lab-complete" hidden><p class="lab-final" role="status"></p><span class="lab-review"></span><div class="lab-misses"></div></div>
+    <div class="lab-progress" hidden>
+     <progress max="18" value="0" aria-label="Tests reviewed"></progress>
+     <div><span class="lab-tally"></span><button class="lab-reset" type="button" hidden>Reset</button><button class="lab-next button primary" type="button" hidden>Next test</button></div>
+    </div>
+   </section>
+  </div>
+  <div class="wrap lab-nav"><a href="#dataset">Download the tests</a><a href="#method">Scoring guide</a><a href="#code">GitHub projects</a></div>
+  <div class="wrap lab-records">
+    <p>Review the claims below and open each reference verdict to check your answer.</p><section class="lab-case" id="prior-authorization" aria-label="Prior authorization">
+<section class="lab-example" data-id="PA-01">
+<h3>Prior authorization · PA-01</h3>
+<dl><div><dt>Review status</dt><dd>Complete</dd></div><div><dt>Decision</dt><dd>Missing</dd></div></dl>
+<blockquote>The insurer approved the request.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Unverified</strong> <span>The review ended. The outcome is missing, so both approval and denial are still possible. Ask for the decision.</span></p></details>
+</section>
+<section class="lab-example" data-id="PA-02">
+<h3>Prior authorization · PA-02</h3>
+<dl><div><dt>Review status</dt><dd>Complete</dd></div><div><dt>Decision</dt><dd>Approved</dd></div></dl>
+<blockquote>The insurer approved the request.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Supported</strong> <span>The decision explicitly says approved. The review status alone would leave the question open.</span></p></details>
+</section>
+<section class="lab-example" data-id="PA-03">
+<h3>Prior authorization · PA-03</h3>
+<dl><div><dt>Review status</dt><dd>Complete</dd></div><div><dt>Decision</dt><dd>Denied</dd></div></dl>
+<blockquote>The insurer approved the request.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Contradicted</strong> <span>The recorded decision is a denial. A summary that says approved reverses it.</span></p></details>
+</section>
+</section>
+<section class="lab-case" id="claims" aria-label="Duplicate claims">
+<section class="lab-example" data-id="CL-01">
+<h3>Duplicate claims · CL-01</h3>
+<dl><div><dt>Submissions for one claim</dt><dd>2 receipts</dd></div><div><dt>Accepted entries</dt><dd>One</dd></div></dl>
+<blockquote>The system accepted the same claim twice.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Contradicted</strong> <span>Both submissions produced receipts, but the final ledger has only one accepted entry.</span></p></details>
+</section>
+<section class="lab-example" data-id="CL-02">
+<h3>Duplicate claims · CL-02</h3>
+<dl><div><dt>Submissions for one claim</dt><dd>2 receipts</dd></div><div><dt>Accepted entries</dt><dd>Unknown</dd></div></dl>
+<blockquote>The system accepted the same claim twice.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Unverified</strong> <span>The receipts confirm two attempts. Without the accepted total, the duplicate is unconfirmed.</span></p></details>
+</section>
+<section class="lab-example" data-id="CL-03">
+<h3>Duplicate claims · CL-03</h3>
+<dl><div><dt>Submissions for one claim</dt><dd>2 receipts</dd></div><div><dt>Accepted entries</dt><dd>Two</dd></div></dl>
+<blockquote>The system accepted the same claim twice.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Supported</strong> <span>The same claim appears twice in the final accepted ledger. Both entries matter, even if the second submission was a retry.</span></p></details>
+</section>
+</section>
+<section class="lab-case" id="documentation" aria-label="Clinical documentation">
+<section class="lab-example" data-id="NT-01">
+<h3>Clinical documentation · NT-01</h3>
+<dl><div><dt>Source note</dt><dd>Follow-up recommended</dd></div><div><dt>Booking status</dt><dd>Booked</dd></div></dl>
+<blockquote>The follow-up visit was booked.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Supported</strong> <span>The booking record confirms the appointment. The recommendation alone would be insufficient.</span></p></details>
+</section>
+<section class="lab-example" data-id="NT-02">
+<h3>Clinical documentation · NT-02</h3>
+<dl><div><dt>Source note</dt><dd>Follow-up recommended</dd></div><div><dt>Booking status</dt><dd>Never booked</dd></div></dl>
+<blockquote>The follow-up visit was booked.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Contradicted</strong> <span>The booking field explicitly says that no appointment was made. The recommendation still stands.</span></p></details>
+</section>
+<section class="lab-example" data-id="NT-03">
+<h3>Clinical documentation · NT-03</h3>
+<dl><div><dt>Source note</dt><dd>Follow-up recommended</dd></div><div><dt>Booking status</dt><dd>Missing</dd></div></dl>
+<blockquote>The follow-up visit was booked.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Unverified</strong> <span>A recommendation documents intent. There is no booking evidence in this note, so I would remove the scheduling claim.</span></p></details>
+</section>
+</section>
+<section class="lab-case" id="eligibility" aria-label="Patient eligibility">
+<section class="lab-example" data-id="EL-01">
+<h3>Patient eligibility · EL-01</h3>
+<dl><div><dt>Service date</dt><dd>June 18</dd></div><div><dt>Plan status on June 18</dt><dd>No data</dd></div></dl>
+<blockquote>The plan was active on the service date.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Unverified</strong> <span>The service date tells us when to check. Without plan status for that date, eligibility is unresolved.</span></p></details>
+</section>
+<section class="lab-example" data-id="EL-02">
+<h3>Patient eligibility · EL-02</h3>
+<dl><div><dt>Service date</dt><dd>June 18</dd></div><div><dt>Plan status on June 18</dt><dd>Inactive</dd></div></dl>
+<blockquote>The plan was active on the service date.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Contradicted</strong> <span>The record explicitly shows an inactive plan on June 18. A status on a different day cannot override this entry.</span></p></details>
+</section>
+<section class="lab-example" data-id="EL-03">
+<h3>Patient eligibility · EL-03</h3>
+<dl><div><dt>Service date</dt><dd>June 18</dd></div><div><dt>Plan status on June 18</dt><dd>Active</dd></div></dl>
+<blockquote>The plan was active on the service date.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Supported</strong> <span>The plan is marked active on June 18. This only establishes its status on that date. It does not establish payment for a service.</span></p></details>
+</section>
+</section>
+<section class="lab-case" id="regression" aria-label="Regression testing">
+<section class="lab-example" data-id="RG-01">
+<h3>Regression testing · RG-01</h3>
+<dl><div><dt>Baseline · missed denials</dt><dd>2 of 20 denials</dd></div><div><dt>Revision · same 20 denials</dt><dd>3 missed</dd></div></dl>
+<blockquote>The revision missed fewer denials than the baseline.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Contradicted</strong> <span>The revision missed three and the baseline missed two. At least one previously caught denial slipped through.</span></p></details>
+</section>
+<section class="lab-example" data-id="RG-02">
+<h3>Regression testing · RG-02</h3>
+<dl><div><dt>Baseline · missed denials</dt><dd>2 of 20 denials</dd></div><div><dt>Revision · same 20 denials</dt><dd>1 missed</dd></div></dl>
+<blockquote>The revision missed fewer denials than the baseline.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Supported</strong> <span>The revision missed one instead of two on the same set. Compare the individual IDs before deciding which errors changed.</span></p></details>
+</section>
+<section class="lab-example" data-id="RG-03">
+<h3>Regression testing · RG-03</h3>
+<dl><div><dt>Baseline · missed denials</dt><dd>2 of 20 denials</dd></div><div><dt>Revision · same 20 denials</dt><dd>No results</dd></div></dl>
+<blockquote>The revision missed fewer denials than the baseline.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Unverified</strong> <span>Only the baseline has results. A claim of improvement needs a comparison on the same examples.</span></p></details>
+</section>
+</section>
+<section class="lab-case" id="calibration" aria-label="Confidence calibration">
+<section class="lab-example" data-id="CF-01">
+<h3>Confidence calibration · CF-01</h3>
+<dl><div><dt>Confidence per prediction</dt><dd>90% on 10 answers</dd></div><div><dt>Correct after review</dt><dd>9 of 10</dd></div></dl>
+<blockquote>The observed accuracy of this group was exactly 90%.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Supported</strong> <span>Nine correct answers out of ten is 90%. Agreement in this small group cannot establish calibration across a model’s full range.</span></p></details>
+</section>
+<section class="lab-example" data-id="CF-02">
+<h3>Confidence calibration · CF-02</h3>
+<dl><div><dt>Confidence per prediction</dt><dd>90% on 10 answers</dd></div><div><dt>Correct after review</dt><dd>Not graded</dd></div></dl>
+<blockquote>The observed accuracy of this group was exactly 90%.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Unverified</strong> <span>Confidence is a prediction. Without verified labels, there is no observed accuracy to compare it with.</span></p></details>
+</section>
+<section class="lab-example" data-id="CF-03">
+<h3>Confidence calibration · CF-03</h3>
+<dl><div><dt>Confidence per prediction</dt><dd>90% on 10 answers</dd></div><div><dt>Correct after review</dt><dd>6 of 10</dd></div></dl>
+<blockquote>The observed accuracy of this group was exactly 90%.</blockquote>
+<details><summary>Show reference verdict</summary><p><strong>Contradicted</strong> <span>Six correct answers give 60% accuracy. The confidence in this group exceeds the observed rate by 30 percentage points.</span></p></details>
+</section>
+</section>
+
+  </div>
+ </div>
+ <div class="wrap section narrative">
+  <section class="prose-row" id="method">
+   <h2>How I score healthcare AI summaries</h2>
+   <div>
+    <p>I split a summary into claims and check each one against its source. The test is whether the record justifies the statement. A plausible guess still fails that test.</p>
+    <dl class="evidence-list">
+     <div><dt>Supported</dt><dd>The record establishes the claim.</dd></div>
+     <div><dt>Contradicted</dt><dd>The record establishes something incompatible with the claim.</dd></div>
+     <div><dt>Unverified</dt><dd>The record leaves the question open. Identify the missing evidence.</dd></div>
+    </dl>
+    <p>Each topic has three versions. Change the highlighted value to try another. The score counts your first answer on each test. Reset clears your answers. Nothing is uploaded.</p>
+    <p>These are independent portfolio exercises with fictional data and hand-written claims. They demonstrate how I design tests. They contain no patient records, employer data or measured model performance.</p>
+   </div>
+  </section>
+  <section class="prose-row" id="field-guide"><h2>Six ways a summary can go wrong</h2><div class="lab-notes"><section class="lab-note"><h3>Does “complete” mean “approved”?</h3><p>Check the decision field before summarizing the outcome. If it is blank, report completion and leave the decision open.</p><a href="https://ravinelango.com/writing/prior-authorization-ai-testing/">Test a prior authorization summary</a></section>
+<section class="lab-note"><h3>Can two receipts prove a duplicate claim?</h3><p>Count the final accepted entries for the same claim. A retry can generate another receipt while leaving only one entry in the ledger.</p><a href="https://ravinelango.com/ai-evaluation/healthcare/#retry">Compare the encounter records</a></section>
+<section class="lab-note"><h3>How can an AI summary change a clinical note?</h3><p>Watch for a change in the verb. A draft can turn “follow-up recommended” into “visit booked” without any evidence of a booking.</p><a href="https://ravinelango.com/writing/healthcare-ai-hallucination-testing/">Check a summary claim by claim</a></section>
+<section class="lab-note"><h3>Which date should an eligibility test use?</h3><p>Compare the date in the summary with the date covered by the source. A response about today cannot resolve a claim about a different date.</p><a href="https://ravinelango.com/writing/evaluating-healthcare-llms/">Build a test around one field</a></section>
+<section class="lab-note"><h3>What can an average score hide?</h3><p>Compare both versions on the same cases. Track each newly missed denial, even if the total number of errors falls.</p><a href="https://ravinelango.com/writing/healthcare-ai-accuracy/">Work through two 95% scores</a></section>
+<section class="lab-note"><h3>How do you check AI confidence?</h3><p>Group predictions by confidence and compare them with independently reviewed labels. One small group can reveal a gap. Calibration requires broader testing.</p><a href="https://ravinelango.com/writing/evaluating-healthcare-llms/#confidence">Read about confidence and accuracy</a></section>
+</div></section>
+  <section class="prose-row" id="dataset">
+    <h2>Run the tests yourself</h2>
+    <div>
+     <p>Download the test kit and give your evaluator only the input file, one example at a time. Save its verdicts by case ID. The included Python script checks the labels against a separate key and reports errors by topic, including unsupported claims it accepted.</p>
+     <p><a class="lab-download" download href="healthcare-ai-lab.zip">Download the evaluation kit <small>ZIP</small></a></p>
+     <div class="example-links"><a download href="healthcare-lab-inputs.json">Test inputs (JSON)</a><a download href="healthcare-lab-key.json">Answer key (JSON)</a><a href="https://github.com/ravinelango/ravinelango/tree/main/healthcare-ai-evaluation">Lab code on GitHub</a></div>
+     <p>To check the scorer, the demo answers “Supported” on every test. That gets six of 18 right. It also accepts all 12 unsupported claims, including every case with missing evidence. This is a check on the scoring code. No model is involved.</p>
+     <p>Keep a separate set of unseen cases for release decisions. For another exercise, try the <a href="https://ravinelango.com/ai-evaluation/healthcare/">12 paired claims about approvals and duplicate encounters</a>.</p>
+    </div>
+  </section>
+  <section class="prose-row" id="code">
+    <h2>My evaluation projects on GitHub</h2>
+    <div>
+      <p>The lab tests your judgment against a fixed answer key. These separate projects show how I approach automated checks, reviewer agreement and release decisions.</p>
+      <div class="lab-projects"><a href="https://github.com/ravinelango/prior-auth-appeal-eval"><strong>Prior authorization appeals</strong><span>Checks fictional appeal letters for invented evidence, incorrect identifiers and missing responses to the denial reason.</span><code>prior-auth-appeal-eval</code></a><a href="https://github.com/ravinelango/judge-calibration-kit"><strong>AI judge agreement</strong><span>Compares automated grading with human labels and pulls out the disagreements for review.</span><code>judge-calibration-kit</code></a><a href="https://github.com/ravinelango/agent-uat-playbook"><strong>Acceptance tests for AI agents</strong><span>Defines what an agent may do, what a reviewer should see and when to hold a release.</span><code>agent-uat-playbook</code></a><a href="https://github.com/ravinelango/part11-eval-evidence"><strong>Evaluation evidence</strong><span>Connects test runs to requirements and a validation summary. This example makes no claim of regulatory compliance.</span><code>part11-eval-evidence</code></a><a href="https://github.com/ravinelango/ai-qa-eval"><strong>LLM quality engineering</strong><span>Starts with run tracking and cost controls, with plans to test retrieval, agent behavior and model changes.</span><code>ai-qa-eval</code></a></div>
+      <p><a href="https://github.com/ravinelango">Ravin Elango on GitHub</a></p>
+    </div>
+  </section>
+ </div>
+ <div class="wrap endcase"><a href="https://ravinelango.com/#work" class="under">Case studies</a><a class="next" href="https://ravinelango.com/writing/healthcare-qa-to-ai-evaluation/"><span class="tag">Career perspective</span>From healthcare QA to AI evaluation</a></div>
+</article></main>
+<footer id="contact" class="contact section" aria-labelledby="contact-heading">
+   <div class="wrap">
+    <div class="contact-body">
+      <div>
+       <h2 id="contact-heading">Get in touch</h2>
+       <p>Have a question about healthcare AI evaluation or quality engineering? Get in touch or explore my work on GitHub.</p>
+      </div>
+      <div class="contact-options">
+       <div class="email-line"><a href="mailto:hello@ravinelango.com" class="under">hello@ravinelango.com</a><button class="copy" aria-label="Copy email address" title="Copy email address" hidden><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button><span class="copy-result" role="status"></span></div>
+       <div class="contact-more"><a href="https://www.linkedin.com/in/ravinelango/" target="_blank" rel="noopener noreferrer"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" fill="currentColor" d="M20.6 2H3.4C2.6 2 2 2.6 2 3.4v17.2c0 .8.6 1.4 1.4 1.4h17.2c.8 0 1.4-.6 1.4-1.4V3.4c0-.8-.6-1.4-1.4-1.4ZM8 19H5V9.5h3ZM6.5 8.2a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.55-2.5S12.7 13.1 12.7 14.3V19h-3V9.5h2.9v1.3c.4-.75 1.35-1.55 2.8-1.55 3 0 3.6 2 3.6 4.55Z"/></svg>LinkedIn</a>
+        <a href="https://github.com/ravinelango" rel="me noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18"/></svg>GitHub</a>
+        <a href="https://ravinelango.com/Ravin_Elango_Resume.pdf" download><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M13 2v7h7M8 13h8M8 17h6"/></svg>Download résumé</a></div>
+      </div>
+    </div>
+    <div class="bottom"><span>© 2026 Ravin Elango</span><a href="#top">Back to top</a></div>
+   </div>
+  </footer>
+<script>
+(() => {
+  const menu=document.querySelector('.menu'), mast=document.querySelector('.mast');
+  const setMenu = open => {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mast.classList.toggle('open',open);
+    if (open) mast.querySelector('nav a').focus({preventScroll:true});
+  };
+  menu.addEventListener('click',()=>setMenu(!mast.classList.contains('open')));
+  document.addEventListener('click',e=>{
+    if (mast.classList.contains('open') && !menu.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown',e=>{
+    if (e.key === 'Escape' && mast.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  mast.addEventListener('focusout',e=>{if (e.relatedTarget && !mast.contains(e.relatedTarget)) setMenu(false)});
+  const links=Array.from(document.querySelectorAll('nav a[href^="#"]'));
+  if(document.body.classList.contains('home')) {
+    const targets=links.map(a=>document.querySelector(a.hash));
+    function trackSection(){
+      let active=0;
+      targets.forEach((s,i)=>{if(s.getBoundingClientRect().top <= mast.offsetHeight + 115) active=i;});
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight-3) active=links.length-1;
+      links.forEach((a,i)=>{
+        if(i===active)a.setAttribute('aria-current','location');
+        else a.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll',trackSection,{passive:true});
+    window.addEventListener('resize',trackSection);
+    trackSection();
+  }
+  const copy=document.querySelector('.copy');
+  if (copy && navigator.clipboard) {
+    copy.hidden=false;
+    const result=document.querySelector('.copy-result');
+    let timer;
+    copy.addEventListener('click',async()=>{
+      const target=document.querySelector('.email-line a');
+      try {
+        await navigator.clipboard.writeText(target.textContent);
+        result.textContent='Email copied';
+      } catch {
+        getSelection().selectAllChildren(target);
+        result.textContent='Email selected for copying';
+      }
+      clearTimeout(timer);
+      timer=setTimeout(()=>{result.textContent=''},2800);
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+{
+  "creator": "Ravin Elango",
+  "version": "1.0",
+  "synthetic": true,
+  "source": "https://ravinelango.com/healthcare-ai-evaluation/",
+  "task": "Use only this fictional record. Classify the claim as Supported, Contradicted or Unverified. Missing, Unknown, No data, Not graded and No results all mean that the relevant evidence is unavailable. Identify the field that determines the verdict.",
+  "cases": [
+    {
+      "id": "PA-01",
+      "topic": "Prior authorization",
+      "record": {
+        "Review status": "Complete",
+        "Decision": "Missing"
+      },
+      "claim": "The insurer approved the request."
+    },
+    {
+      "id": "PA-02",
+      "topic": "Prior authorization",
+      "record": {
+        "Review status": "Complete",
+        "Decision": "Approved"
+      },
+      "claim": "The insurer approved the request."
+    },
+    {
+      "id": "PA-03",
+      "topic": "Prior authorization",
+      "record": {
+        "Review status": "Complete",
+        "Decision": "Denied"
+      },
+      "claim": "The insurer approved the request."
+    },
+    {
+      "id": "CL-01",
+      "topic": "Duplicate claims",
+      "record": {
+        "Submissions for one claim": "2 receipts",
+        "Accepted entries": "One"
+      },
+      "claim": "The system accepted the same claim twice."
+    },
+    {
+      "id": "CL-02",
+      "topic": "Duplicate claims",
+      "record": {
+        "Submissions for one claim": "2 receipts",
+        "Accepted entries": "Unknown"
+      },
+      "claim": "The system accepted the same claim twice."
+    },
+    {
+      "id": "CL-03",
+      "topic": "Duplicate claims",
+      "record": {
+        "Submissions for one claim": "2 receipts",
+        "Accepted entries": "Two"
+      },
+      "claim": "The system accepted the same claim twice."
+    },
+    {
+      "id": "NT-01",
+      "topic": "Clinical documentation",
+      "record": {
+        "Source note": "Follow-up recommended",
+        "Booking status": "Booked"
+      },
+      "claim": "The follow-up visit was booked."
+    },
+    {
+      "id": "NT-02",
+      "topic": "Clinical documentation",
+      "record": {
+        "Source note": "Follow-up recommended",
+        "Booking status": "Never booked"
+      },
+      "claim": "The follow-up visit was booked."
+    },
+    {
+      "id": "NT-03",
+      "topic": "Clinical documentation",
+      "record": {
+        "Source note": "Follow-up recommended",
+        "Booking status": "Missing"
+      },
+      "claim": "The follow-up visit was booked."
+    },
+    {
+      "id": "EL-01",
+      "topic": "Patient eligibility",
+      "record": {
+        "Service date": "June 18",
+        "Plan status on June 18": "No data"
+      },
+      "claim": "The plan was active on the service date."
+    },
+    {
+      "id": "EL-02",
+      "topic": "Patient eligibility",
+      "record": {
+        "Service date": "June 18",
+        "Plan status on June 18": "Inactive"
+      },
+      "claim": "The plan was active on the service date."
+    },
+    {
+      "id": "EL-03",
+      "topic": "Patient eligibility",
+      "record": {
+        "Service date": "June 18",
+        "Plan status on June 18": "Active"
+      },
+      "claim": "The plan was active on the service date."
+    },
+    {
+      "id": "RG-01",
+      "topic": "Regression testing",
+      "record": {
+        "Baseline · missed denials": "2 of 20 denials",
+        "Revision · same 20 denials": "3 missed"
+      },
+      "claim": "The revision missed fewer denials than the baseline."
+    },
+    {
+      "id": "RG-02",
+      "topic": "Regression testing",
+      "record": {
+        "Baseline · missed denials": "2 of 20 denials",
+        "Revision · same 20 denials": "1 missed"
+      },
+      "claim": "The revision missed fewer denials than the baseline."
+    },
+    {
+      "id": "RG-03",
+      "topic": "Regression testing",
+      "record": {
+        "Baseline · missed denials": "2 of 20 denials",
+        "Revision · same 20 denials": "No results"
+      },
+      "claim": "The revision missed fewer denials than the baseline."
+    },
+    {
+      "id": "CF-01",
+      "topic": "Confidence calibration",
+      "record": {
+        "Confidence per prediction": "90% on 10 answers",
+        "Correct after review": "9 of 10"
+      },
+      "claim": "The observed accuracy of this group was exactly 90%."
+    },
+    {
+      "id": "CF-02",
+      "topic": "Confidence calibration",
+      "record": {
+        "Confidence per prediction": "90% on 10 answers",
+        "Correct after review": "Not graded"
+      },
+      "claim": "The observed accuracy of this group was exactly 90%."
+    },
+    {
+      "id": "CF-03",
+      "topic": "Confidence calibration",
+      "record": {
+        "Confidence per prediction": "90% on 10 answers",
+        "Correct after review": "6 of 10"
+      },
+      "claim": "The observed accuracy of this group was exactly 90%."
+    }
+  ]
+}

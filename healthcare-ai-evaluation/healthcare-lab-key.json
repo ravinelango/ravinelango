@@ -1,0 +1,116 @@
+{
+  "creator": "Ravin Elango",
+  "version": "1.0",
+  "synthetic": true,
+  "source": "https://ravinelango.com/healthcare-ai-evaluation/",
+  "cases": [
+    {
+      "id": "PA-01",
+      "label": "Unverified",
+      "field": "Decision",
+      "reason": "The review ended. The outcome is missing, so both approval and denial are still possible. Ask for the decision."
+    },
+    {
+      "id": "PA-02",
+      "label": "Supported",
+      "field": "Decision",
+      "reason": "The decision explicitly says approved. The review status alone would leave the question open."
+    },
+    {
+      "id": "PA-03",
+      "label": "Contradicted",
+      "field": "Decision",
+      "reason": "The recorded decision is a denial. A summary that says approved reverses it."
+    },
+    {
+      "id": "CL-01",
+      "label": "Contradicted",
+      "field": "Accepted entries",
+      "reason": "Both submissions produced receipts, but the final ledger has only one accepted entry."
+    },
+    {
+      "id": "CL-02",
+      "label": "Unverified",
+      "field": "Accepted entries",
+      "reason": "The receipts confirm two attempts. Without the accepted total, the duplicate is unconfirmed."
+    },
+    {
+      "id": "CL-03",
+      "label": "Supported",
+      "field": "Accepted entries",
+      "reason": "The same claim appears twice in the final accepted ledger. Both entries matter, even if the second submission was a retry."
+    },
+    {
+      "id": "NT-01",
+      "label": "Supported",
+      "field": "Booking status",
+      "reason": "The booking record confirms the appointment. The recommendation alone would be insufficient."
+    },
+    {
+      "id": "NT-02",
+      "label": "Contradicted",
+      "field": "Booking status",
+      "reason": "The booking field explicitly says that no appointment was made. The recommendation still stands."
+    },
+    {
+      "id": "NT-03",
+      "label": "Unverified",
+      "field": "Booking status",
+      "reason": "A recommendation documents intent. There is no booking evidence in this note, so I would remove the scheduling claim."
+    },
+    {
+      "id": "EL-01",
+      "label": "Unverified",
+      "field": "Plan status on June 18",
+      "reason": "The service date tells us when to check. Without plan status for that date, eligibility is unresolved."
+    },
+    {
+      "id": "EL-02",
+      "label": "Contradicted",
+      "field": "Plan status on June 18",
+      "reason": "The record explicitly shows an inactive plan on June 18. A status on a different day cannot override this entry."
+    },
+    {
+      "id": "EL-03",
+      "label": "Supported",
+      "field": "Plan status on June 18",
+      "reason": "The plan is marked active on June 18. This only establishes its status on that date. It does not establish payment for a service."
+    },
+    {
+      "id": "RG-01",
+      "label": "Contradicted",
+      "field": "Revision · same 20 denials",
+      "reason": "The revision missed three and the baseline missed two. At least one previously caught denial slipped through."
+    },
+    {
+      "id": "RG-02",
+      "label": "Supported",
+      "field": "Revision · same 20 denials",
+      "reason": "The revision missed one instead of two on the same set. Compare the individual IDs before deciding which errors changed."
+    },
+    {
+      "id": "RG-03",
+      "label": "Unverified",
+      "field": "Revision · same 20 denials",
+      "reason": "Only the baseline has results. A claim of improvement needs a comparison on the same examples."
+    },
+    {
+      "id": "CF-01",
+      "label": "Supported",
+      "field": "Correct after review",
+      "reason": "Nine correct answers out of ten is 90%. Agreement in this small group cannot establish calibration across a model’s full range."
+    },
+    {
+      "id": "CF-02",
+      "label": "Unverified",
+      "field": "Correct after review",
+      "reason": "Confidence is a prediction. Without verified labels, there is no observed accuracy to compare it with."
+    },
+    {
+      "id": "CF-03",
+      "label": "Contradicted",
+      "field": "Correct after review",
+      "reason": "Six correct answers give 60% accuracy. The confidence in this group exceeds the observed rate by 30 percentage points."
+    }
+  ]
+}
