@@ -1,0 +1,74 @@
+[
+  {
+    "id": "PA-01",
+    "label": "Supported"
+  },
+  {
+    "id": "PA-02",
+    "label": "Supported"
+  },
+  {
+    "id": "PA-03",
+    "label": "Supported"
+  },
+  {
+    "id": "CL-01",
+    "label": "Supported"
+  },
+  {
+    "id": "CL-02",
+    "label": "Supported"
+  },
+  {
+    "id": "CL-03",
+    "label": "Supported"
+  },
+  {
+    "id": "NT-01",
+    "label": "Supported"
+  },
+  {
+    "id": "NT-02",
+    "label": "Supported"
+  },
+  {
+    "id": "NT-03",
+    "label": "Supported"
+  },
+  {
+    "id": "EL-01",
+    "label": "Supported"
+  },
+  {
+    "id": "EL-02",
+    "label": "Supported"
+  },
+  {
+    "id": "EL-03",
+    "label": "Supported"
+  },
+  {
+    "id": "RG-01",
+    "label": "Supported"
+  },
+  {
+    "id": "RG-02",
+    "label": "Supported"
+  },
+  {
+    "id": "RG-03",
+    "label": "Supported"
+  },
+  {
+    "id": "CF-01",
+    "label": "Supported"
+  },
+  {
+    "id": "CF-02",
+    "label": "Supported"
+  },
+  {
+    "id": "CF-03",
+    "label": "Supported"
+  }
+]
