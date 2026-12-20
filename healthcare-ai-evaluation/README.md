@@ -4,6 +4,12 @@
 
 Can a summary say a visit is booked when the note only recommends follow-up? This project tests whether a reviewer or an AI evaluator can distinguish **supported**, **contradicted** and **unverified** claims. Each of six scenarios has three variants. A single field changes while the statement stays fixed.
 
+## Healthcare AI Reliability Benchmark
+
+[Explore the dashboard](https://ravinelango.com/healthcare-ai-benchmark/) · [Read the study](benchmark.md) · [Report](healthcare-ai-benchmark.pdf) · [150 records and predictions](benchmark-results.csv) · [Get the code and raw runs](healthcare-ai-benchmark.zip)
+
+A separate pilot tested four local models on 50 claims with three records each. Qwen2.5 1.5B got 73 of 150 records right in each of two answer orders, yet 114 individual verdicts changed. All examples are synthetic. Independent review of the reference labels is pending.
+
 ## One claim, three verdicts
 
 > The insurer approved the request.
@@ -60,6 +66,6 @@ The [scorer](score-healthcare.py) checks labels only. Its matrix uses reference 
 
 ## Portfolio source
 
-The [complete portfolio source](ravinelango-portfolio.zip) includes all 20 public pages, interactive examples, original case studies, animations, share previews, downloads and verification tests. Extract the archive and follow the included README to run a local copy. Hosting credentials and ownership records are excluded.
+The [complete portfolio source](ravinelango-portfolio.zip) includes all 21 public pages, interactive examples, original case studies, animations, share previews, downloads and verification tests. Extract the archive and follow the included README to run a local copy. Hosting credentials and ownership records are excluded.
 
 The [lab script](healthcare-lab.js) uses the same examples available in the static HTML, so visitors can read each record and reveal the answers even without JavaScript. The [styles](healthcare-lab.css) adapt the layout for phones and desktop screens.
