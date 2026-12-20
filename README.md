@@ -33,7 +33,7 @@ I use fictional records and hand-written claims to demonstrate the method. The e
 - **Ascension** · I led [clinical workflow acceptance testing](https://ravinelango.com/work/clinical-uat/) covering 98% of system functions before sign-off.
 - **McKesson** · I built a [shared Tricentis Tosca framework](https://ravinelango.com/work/healthcare-automation/). Test coverage increased by 88% and release cycles accelerated by 45%.
 - **BMW** · I led mobile app testing for iOS and Android. The crash rate fell from 2.0% to 0.7%.
-- **Penguin Random House** · As Manager, Ebook Testing, I focus on release readiness and how defects affect readers.
+- **Penguin Random House** · As Senior Manager, Ebook Testing, I focus on release readiness and how defects affect readers.
 
 ## Field guides and notes
 
