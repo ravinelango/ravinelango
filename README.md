@@ -28,6 +28,13 @@ I use fictional records and hand-written claims to demonstrate the method. The e
 | [Evaluation evidence](https://github.com/ravinelango/part11-eval-evidence) | Can a reviewer trace a test run to a requirement and reconstruct the decision? This synthetic example makes no claim of regulatory compliance. |
 | [LLM quality engineering](https://github.com/ravinelango/ai-qa-eval) | How can a team track runs and costs before adding retrieval tests, agent checks and release comparisons? |
 
+## Healthcare QA exercises
+
+- [Prior authorization UAT toolkit](https://ravinelango.com/healthcare-uat-toolkit/) — Trace 12 fictional requests through a release decision using the worked example or blank workbook.
+- [Claims processing UAT test cases](https://ravinelango.com/writing/healthcare-claims-processing-uat-test-cases/) — Compare two simulated builds and reconcile payments and reversals.
+- [Tosca API testing for healthcare](https://ravinelango.com/writing/tricentis-tosca-healthcare-api-testing/) — Check ten synthetic responses in the browser or with Python. The Tosca configuration is proposed.
+- [AI appeal letter evaluation](https://ravinelango.com/writing/ai-prior-authorization-appeal-letter-evaluation/) — Move one unsupported claim between sections and replay the checks across 61 cases.
+
 ## Quality engineering experience
 
 - **Ascension** · I led [clinical workflow acceptance testing](https://ravinelango.com/work/clinical-uat/) covering 98% of system functions before sign-off.
